@@ -1,48 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Box Work — Interactive CSS Box Model Explorer</title>
+  <meta name="description" content="Interactive CSS Box Model visualizer built from a classic three-box cascading layout. Tweak width, padding, borders, margins, and box-sizing in real time.">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
 </head>
-<style>
-
-      #first{
-        width: 300px;
-        height: 100px;
-        background-color: cadetblue;
-        padding: 20px;
-        border: 10px solid black;
-       
-        border-width: 20px 10px;
-     }
-     #second{
-        width: 150px;
-        background-color: gold;
-        border: solid black;
-        border-width: 20px 10px;
-        margin-left: 255px;
-     }
-     #third{
-        width: 300px;
-        background-color: indianred;
-        border: 10px solid black;
-        margin-left: 40px;
-         margin-right:150px;
-
-     }
-</style>
 <body>
-    <div id="first" >
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.
-             Amet similique nisi molestias delectus non obcaecati assumenda,
-              dolore iste cum beatae cupiditate ratione vero nihil.
-               Nam ducimus officia quidem natus dignissimos.
-        </p>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Box Work</h1>
+        <p class="subtitle">Interactive CSS Box Model Explorer</p>
+      </div>
     </div>
-    <div id="second"><img src="https://imgs.search.brave.com/GBV6ee4YG-hVo-6PiixOeYuCGZmUdgCxArBfXXlUIpg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9wYTEu/YW1pbm9hcHBzLmNv/bS82MjY3L2RmMzM0/YTQzYmYwYWNkNjYw/NmI0MDhkYjEwNzkw/Nzk4ODlkY2QyNDFf/aHEuZ2lm.gif" width="150" height="260"></div>
-    <div id="third">
-        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nulla reprehenderit hic eos provident. Repellendus exercitationem eum, doloremque corrupti tempora veritatis architecto in necessitatibus at mollitia quos cumque, ex, pariatur doloribus!</p>
+    <div class="topbar-actions">
+      <label class="toggle-pill">
+        <input type="checkbox" id="showLayers" checked>
+        <span>Show box layers</span>
+      </label>
+      <button type="button" id="applyBorderBox" class="btn-soft">All border-box</button>
+      <button type="button" id="resetAll" class="btn-soft">Reset classic</button>
+      <a class="btn-link" href="https://github.com/AYUSHOPBOLTE001/Box_work" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
+  </header>
+
+  <main class="workspace">
+    <section class="stage-card" aria-label="Box Model Canvas">
+      <div class="stage-header">
+        <div>
+          <h2>Cascading Boxes Stage</h2>
+          <p class="hint">Click any box to inspect and adjust its dimensions, padding, border, and margin.</p>
+        </div>
+        <div class="legend" aria-label="Layer legend">
+          <span class="legend-item"><i class="swatch margin"></i>Margin</span>
+          <span class="legend-item"><i class="swatch border"></i>Border</span>
+          <span class="legend-item"><i class="swatch padding"></i>Padding</span>
+          <span class="legend-item"><i class="swatch content"></i>Content</span>
+        </div>
+      </div>
+
+      <div class="stage-scroll">
+        <div class="stage" id="stage">
+          <div class="margin-wrap" data-box="0">
+            <div class="box box-first selected" id="first" role="button" tabindex="0" aria-label="Select Box 1">
+              <div class="box-content">
+                <div class="box-head">
+                  <strong>#first</strong>
+                  <span class="dim-pill" id="dim-0"></span>
+                </div>
+                <p>Top box in cadetblue. Uses padding, a vertical/horizontal asymmetric border, and fixed dimensions to show how outer size grows under <code>content-box</code>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="margin-wrap" data-box="1">
+            <div class="box box-second" id="second" role="button" tabindex="0" aria-label="Select Box 2">
+              <div class="box-content box-center">
+                <div class="box-head">
+                  <strong>#second</strong>
+                  <span class="dim-pill" id="dim-1"></span>
+                </div>
+                <svg class="cube-graphic" viewBox="0 0 120 120" width="92" height="92" aria-hidden="true">
+                  <polygon points="60,12 104,36 60,60 16,36" fill="#fff4b8" stroke="#18181b" stroke-width="3"/>
+                  <polygon points="16,36 60,60 60,108 16,84" fill="#e5b800" stroke="#18181b" stroke-width="3"/>
+                  <polygon points="104,36 60,60 60,108 104,84" fill="#c79800" stroke="#18181b" stroke-width="3"/>
+                </svg>
+                <p class="mini-note">Offset via <code>margin-left</code> to align edge-to-edge with <code>#first</code>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="margin-wrap" data-box="2">
+            <div class="box box-third" id="third" role="button" tabindex="0" aria-label="Select Box 3">
+              <div class="box-content">
+                <div class="box-head">
+                  <strong>#third</strong>
+                  <span class="dim-pill" id="dim-2"></span>
+                </div>
+                <p>Bottom box in indianred. Adjust margins, borders, or toggle <code>border-box</code> to see how the rendered footprint shifts.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="inspector" aria-label="Box Inspector">
+      <div class="box-tabs" role="tablist" aria-label="Select box">
+        <button type="button" class="tab active" data-select="0" role="tab" aria-selected="true">#first</button>
+        <button type="button" class="tab" data-select="1" role="tab" aria-selected="false">#second</button>
+        <button type="button" class="tab" data-select="2" role="tab" aria-selected="false">#third</button>
+      </div>
+
+      <section class="diagram-panel" aria-label="Box model breakdown">
+        <div class="diagram-header">
+          <span>Computed Footprint</span>
+          <strong id="renderedFootprint"></strong>
+        </div>
+        <div class="bm-margin">
+          <span class="bm-label">margin-left: <b id="lblMargin"></b></span>
+          <div class="bm-border">
+            <span class="bm-label">border: <b id="lblBorder"></b></span>
+            <div class="bm-padding">
+              <span class="bm-label">padding: <b id="lblPadding"></b></span>
+              <div class="bm-content" id="lblContent"></div>
+            </div>
+          </div>
+        </div>
+        <p class="formula" id="formulaText"></p>
+      </section>
+
+      <section class="controls" aria-label="CSS property controls">
+        <div class="control-row">
+          <span class="control-title">box-sizing</span>
+          <div class="segmented" role="group" aria-label="box-sizing mode">
+            <button type="button" class="seg-btn active" data-sizing="content-box">content-box</button>
+            <button type="button" class="seg-btn" data-sizing="border-box">border-box</button>
+          </div>
+        </div>
+
+        <label class="slider-row">
+          <span>width</span>
+          <input type="range" id="ctrlWidth" min="120" max="360" step="1">
+          <output id="valWidth"></output>
+        </label>
+
+        <label class="slider-row">
+          <span>height</span>
+          <input type="range" id="ctrlHeight" min="80" max="280" step="1">
+          <output id="valHeight"></output>
+        </label>
+
+        <label class="slider-row">
+          <span>padding</span>
+          <input type="range" id="ctrlPadding" min="0" max="44" step="1">
+          <output id="valPadding"></output>
+        </label>
+
+        <label class="slider-row">
+          <span>border (top/bottom)</span>
+          <input type="range" id="ctrlBorderY" min="0" max="32" step="1">
+          <output id="valBorderY"></output>
+        </label>
+
+        <label class="slider-row">
+          <span>border (left/right)</span>
+          <input type="range" id="ctrlBorderX" min="0" max="32" step="1">
+          <output id="valBorderX"></output>
+        </label>
+
+        <label class="slider-row">
+          <span>margin-left</span>
+          <input type="range" id="ctrlMarginLeft" min="0" max="280" step="1">
+          <output id="valMarginLeft"></output>
+        </label>
+      </section>
+
+      <section class="code-panel">
+        <div class="code-head">
+          <span>Generated CSS</span>
+          <button type="button" id="copyCss" class="btn-soft small">Copy CSS</button>
+        </div>
+        <pre><code id="cssOutput"></code></pre>
+      </section>
+    </aside>
+  </main>
 </body>
 </html>
